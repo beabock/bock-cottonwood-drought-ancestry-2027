@@ -1,5 +1,5 @@
 {
-  "title": "Data and R code for: Hybrid ancestry predicts survival, growth allocation, and ectomycorrhizal colonization of cottonwood cuttings regardless of drought",
+  "title": "Data and R code for: Hybrid ancestry predicts survival, growth allocation, and ectomycorrhizal colonization of cottonwood cuttings under drought and well-watered conditions",
   "upload_type": "dataset",
   "description": "Raw and merged greenhouse data, R scripts, statistical output, appendix tables, and figures for Bock et al., American Journal of Botany (in review). 574 cuttings of Populus fremontii, P. angustifolia, and their hybrids from 43 donor trees were grown under drought, inoculation, and soil-legacy treatments; the data include survival, biomass, root fungal colonization (AMF, EMF, DSE), and stomatal conductance. See README.md for the run order and the source of every reported statistic. Code is licensed under the MIT License (LICENSE); data, results, and figures under CC BY 4.0 (LICENSE-DATA).",
   "creators": [

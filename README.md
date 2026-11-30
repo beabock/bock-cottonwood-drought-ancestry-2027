@@ -1,4 +1,4 @@
-# Hybrid ancestry predicts survival, growth allocation, and ectomycorrhizal colonization of cottonwood cuttings regardless of drought
+# Hybrid ancestry predicts survival, growth allocation, and ectomycorrhizal colonization of cottonwood cuttings under drought and well-watered conditions
 
 Beatrice M. Bock, Elena A. Schaefer, Maya Scull, Hillary F. Cooper, Arthur Keith, Gerard J. Allan, Kevin R. Hultine,
 Christopher E. Doughty, Thomas G. Whitham, and Catherine A. Gehring
@@ -170,7 +170,7 @@ for byte (PDFs apart from the creation date and the font-subset timestamps that 
 
 Bock, B. M., E. A. Schaefer, M. Scull, H. F. Cooper, A. Keith, G. J. Allan, K. R. Hultine, C. E. Doughty, T. G. Whitham,
 and C. A. Gehring. Hybrid ancestry predicts survival, growth allocation, and ectomycorrhizal colonization of cottonwood
-cuttings regardless of drought. American Journal of Botany (in review). Data and code:
+cuttings under drought and well-watered conditions. American Journal of Botany (in review). Data and code:
 https://github.com/beabock/bock-cottonwood-drought-ancestry-2027; archived on Zenodo, DOI: [ZENODO DOI PLACEHOLDER].
 
 ## Contact
