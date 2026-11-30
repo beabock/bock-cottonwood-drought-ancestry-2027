@@ -9,7 +9,7 @@ final figures.
 
 **Repository:** https://github.com/beabock/bock-cottonwood-drought-ancestry-2027
 
-**Archived version:** Zenodo, DOI: [ZENODO DOI PLACEHOLDER]
+**Archived version:** Zenodo, DOI: [10.5281/zenodo.24697070](https://doi.org/10.5281/zenodo.24697070) (v1.0.0, the version submitted with the manuscript)
 
 ## Contents
 
@@ -171,7 +171,7 @@ for byte (PDFs apart from the creation date and the font-subset timestamps that 
 Bock, B. M., E. A. Schaefer, M. Scull, H. F. Cooper, A. Keith, G. J. Allan, K. R. Hultine, C. E. Doughty, T. G. Whitham,
 and C. A. Gehring. Hybrid ancestry predicts survival, growth allocation, and ectomycorrhizal colonization of cottonwood
 cuttings under drought and well-watered conditions. American Journal of Botany (in review). Data and code:
-https://github.com/beabock/bock-cottonwood-drought-ancestry-2027; archived on Zenodo, DOI: [ZENODO DOI PLACEHOLDER].
+https://github.com/beabock/bock-cottonwood-drought-ancestry-2027; archived on Zenodo, https://doi.org/10.5281/zenodo.24697070.
 
 ## Contact
 
