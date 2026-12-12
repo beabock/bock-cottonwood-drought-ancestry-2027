@@ -11,6 +11,8 @@ final figures.
 
 **Archived version:** Zenodo, DOI: [10.5281/zenodo.24697070](https://doi.org/10.5281/zenodo.24697070) (v1.0.0, the version submitted with the manuscript)
 
+**Interactive page:** https://beabock.github.io/bock-cottonwood-drought-ancestry-2027/ (browse the cuttings, the survival predictions and the EMF root-tip scores)
+
 ## Contents
 
 | Folder or file | What it is |
@@ -122,7 +124,7 @@ for byte (PDFs apart from the creation date and the font-subset timestamps that 
 `docs/` holds a small static web page (plain HTML, CSS and JavaScript, no build step) for browsing the cuttings,
 the survival predictions and the EMF root-tip scores. `docs/plants.js` is generated from `data/edited_data/mega_ds.csv`
 by `python3 docs/tools/build_data.py` (run from the repository root). To view it locally, open `docs/index.html` in a
-browser. It can be served with GitHub Pages from the `docs/` folder.
+browser. It is published with GitHub Pages from the `docs/` folder at https://beabock.github.io/bock-cottonwood-drought-ancestry-2027/.
 
 ## Requirements
 
