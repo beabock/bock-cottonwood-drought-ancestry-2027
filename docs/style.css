@@ -1,0 +1,164 @@
+:root {
+  color-scheme: dark;
+  --soil: #1e1915;
+  --soil-2: #28211b;
+  --soil-3: #342b23;
+  --line: #4a3f34;
+  --ink: #f1ebe1;
+  --muted: #b8ab98;
+  --leaf: #a9d158;
+  --ww: #4fb3cf;
+  --dr: #f2ad00;
+  --pot: #c0603d;
+  --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --body: "Public Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 16px; }
+
+body {
+  margin: 0;
+  background: var(--soil);
+  color: var(--ink);
+  font: 17px/1.55 var(--body);
+  overflow-x: clip;
+}
+
+a { color: var(--ink); text-decoration-color: var(--leaf); text-underline-offset: 3px; }
+a:hover { color: var(--leaf); }
+code { font-size: .9em; overflow-wrap: anywhere; }
+
+.band {
+  padding-block: clamp(28px, 4vw, 60px);
+  padding-left: max(5vw, 16px);
+  padding-right: max(5vw, 16px);
+}
+.band > * { max-width: 1240px; margin-left: auto; margin-right: auto; }
+.alt { background: var(--soil-2); }
+.dark { background: #0d0b09; }
+
+/* ---------- top ---------- */
+.top { padding-bottom: 8px; }
+h1 {
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(56px, 11vw, 132px);
+  line-height: .9;
+  margin: 0 0 18px;
+  color: var(--leaf);
+}
+.lede { font-size: 19px; margin: 0 0 22px; }
+.lede, .head p { max-width: 68ch; }
+.scroll {
+  display: flex;
+  gap: 8px 22px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  font-weight: 600;
+}
+.scroll a { flex: none; text-decoration: none; color: var(--muted); }
+.scroll a:hover { color: var(--leaf); }
+
+/* ---------- section heads ---------- */
+h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(32px, 4.6vw, 52px);
+  line-height: 1.05;
+  margin: 0 0 10px;
+}
+.head { margin-bottom: 18px; }
+.head p { margin: 0; color: var(--muted); }
+
+/* ---------- controls ---------- */
+.controls { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.label { font-size: 14px; color: var(--muted); margin-right: 4px; }
+.chip {
+  font: 600 15px var(--body);
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.chip:hover { border-color: var(--muted); }
+.chip.on { background: var(--ink); color: var(--soil); border-color: var(--ink); }
+.chip.go { background: var(--leaf); color: #17200b; border-color: var(--leaf); }
+.chip:focus-visible, .pt:focus-visible { outline: 3px solid var(--leaf); outline-offset: 2px; }
+
+/* ---------- bench ---------- */
+.bench-wrap { position: relative; }
+#benchCanvas { display: block; width: 100%; cursor: pointer; touch-action: manipulation; border-radius: 6px; }
+
+.tag {
+  position: absolute;
+  z-index: 3;
+  width: 240px;
+  padding: 12px 14px;
+  background: #f4efe4;
+  color: #1e1915;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 1.45;
+  box-shadow: 0 8px 24px rgba(0,0,0,.5);
+}
+.tag b { font-size: 17px; }
+.tag .fate { margin-top: 8px; padding-top: 8px; border-top: 1px solid #d5cbb8; font-weight: 600; }
+.tag .chip { margin-top: 10px; min-height: 34px; font-size: 13px; }
+
+.tally { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 16px; }
+.tally div { padding: 12px 14px; background: var(--soil-2); border-radius: 6px; color: var(--muted); }
+.tally strong { display: block; font: 700 44px/1 var(--display); color: var(--ink); margin-top: 4px; }
+.tally .ww strong { color: var(--ww); }
+.tally .dr strong { color: var(--dr); }
+
+.key { display: inline-block; width: 11px; height: 11px; margin-right: 6px; vertical-align: 0; }
+.key.ww { background: var(--ww); border-radius: 50%; }
+.key.dr { background: var(--dr); clip-path: polygon(50% 0, 100% 100%, 0 100%); width: 13px; height: 12px; }
+
+/* ---------- odds ---------- */
+.trays { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; }
+.tray { margin: 0; }
+.tray figcaption { font-weight: 600; margin-bottom: 8px; }
+.tray svg { display: block; width: 100%; max-width: 380px; background: var(--soil-3); border-radius: 6px; }
+.big { margin: 10px 0 0; color: var(--muted); }
+.big strong { font: 900 64px/1 var(--display); color: var(--ink); margin-right: 6px; }
+.real { margin: 22px 0 6px; font-size: 18px; max-width: 70ch; }
+.fine { font-size: 14px; color: var(--muted); max-width: 75ch; }
+
+/* ---------- roots ---------- */
+.roots-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+@media (max-width: 820px) { .roots-grid { grid-template-columns: minmax(0, 1fr); } }
+.scope-col { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+#scope { width: 100%; max-width: 520px; cursor: zoom-in; touch-action: none; }
+.scope-read { font-size: 16px; color: var(--muted); }
+.scope-read strong { color: var(--ink); }
+.scope-read .emf { display: block; font: 900 56px/1 var(--display); color: var(--leaf); margin: 4px 0; }
+
+.tipbars { display: grid; gap: 6px; margin-bottom: 18px; }
+.tb { display: grid; grid-template-columns: 30px 118px minmax(0, 1fr) 34px; align-items: center; gap: 8px; font-size: 14px; }
+.tb svg { width: 30px; height: 30px; }
+.tb .bar { height: 12px; background: var(--soil-3); border-radius: 6px; overflow: hidden; }
+.tb .bar i { display: block; height: 100%; border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); transition: width .5s; }
+.tb .n { text-align: right; font-weight: 700; }
+#scatter { width: 100%; display: block; }
+#scatter .pt { cursor: pointer; }
+
+/* ---------- notes ---------- */
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 28px 32px; }
+.note { border-top: 2px solid var(--line); padding-top: 14px; }
+.note .fig { font: 900 52px/1 var(--display); color: var(--leaf); }
+.note h3 { font-size: 18px; line-height: 1.3; margin: 8px 0 6px; }
+.note p { margin: 0 0 8px; color: var(--muted); font-size: 16px; }
+.note a { font-size: 13px; }
+
+.foot { background: #0d0b09; font-size: 14px; color: var(--muted); }
+.foot p { max-width: 90ch; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tb .bar i { transition: none; }
+}

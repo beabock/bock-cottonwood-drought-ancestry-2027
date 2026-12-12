@@ -117,6 +117,13 @@ or black). The blue/gold pair stays distinct under simulated deuteranopia, prota
 Run-time stamps are not printed, so a rerun on the same R and package versions reproduces the committed outputs byte
 for byte (PDFs apart from the creation date and the font-subset timestamps that cairo writes).
 
+## Interactive page
+
+`docs/` holds a small static web page (plain HTML, CSS and JavaScript, no build step) for browsing the cuttings,
+the survival predictions and the EMF root-tip scores. `docs/plants.js` is generated from `data/edited_data/mega_ds.csv`
+by `python3 docs/tools/build_data.py` (run from the repository root). To view it locally, open `docs/index.html` in a
+browser. It can be served with GitHub Pages from the `docs/` folder.
+
 ## Requirements
 
 - **R 4.6.1** (the version used for the manuscript; `results/sessionInfo.txt`).

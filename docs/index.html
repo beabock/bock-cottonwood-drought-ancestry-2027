@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The cutting room</title>
+<meta name="description" content="563 cottonwood cuttings, one dry summer. Poke at the data from Bock et al.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="band top"><div>
+  <h1>The cutting room</h1>
+  <p class="lede">
+    563 cottonwood cuttings went into pots in May 2021. Some came from narrowleaf cottonwood, some from Fremont
+    cottonwood, and plenty from hybrids in between. Half were watered every other day, half every fourth day.
+    By October, 123 of them were dead. Every plant below is one real cutting.
+  </p>
+  <nav class="scroll" aria-label="Sections">
+    <a href="#bench">The bench</a>
+    <a href="#odds">The odds</a>
+    <a href="#roots">The roots</a>
+    <a href="#notes">What the paper found</a>
+  </nav>
+</div></header>
+
+<section id="bench" class="band">
+  <div class="head">
+    <h2>Narrowleaf on the left, Fremont on the right</h2>
+    <p>
+      Green tops are new stem grown over the summer: taller means more grams. Leaf shape follows ancestry,
+      thin for narrowleaf, broad for Fremont. Grey sticks lying down died. Tap any plant to read its tag.
+    </p>
+  </div>
+
+  <div class="controls">
+    <div class="row" role="group" aria-label="Sort">
+      <span class="label">Line up by</span>
+      <button class="chip on" data-sort="ancestry">Ancestry</button>
+      <button class="chip" data-sort="fate">Alive or not</button>
+      <button class="chip" data-sort="tree">Mother tree</button>
+      <button class="chip" data-sort="growth">New stem mass</button>
+    </div>
+    <div class="row" role="group" aria-label="Cross types shown">
+      <span class="label">Show</span>
+      <button class="chip on" data-cls="Narrowleaf">Narrowleaf</button>
+      <button class="chip on" data-cls="Backcross narrowleaf">Backcross narrowleaf</button>
+      <button class="chip on" data-cls="F1 hybrid">F1 hybrid</button>
+      <button class="chip on" data-cls="Backcross Fremont">Backcross Fremont</button>
+      <button class="chip on" data-cls="Fremont">Fremont</button>
+    </div>
+    <div class="row">
+      <button class="chip go" id="rewind">Replay the summer</button>
+      <button class="chip" id="kill">Skip to October</button>
+    </div>
+  </div>
+
+  <div class="bench-wrap" id="benchWrap">
+    <canvas id="benchCanvas"></canvas>
+    <div class="tag" id="tag" hidden></div>
+  </div>
+
+  <div class="tally" id="tally"></div>
+</section>
+
+<section id="odds" class="band alt">
+  <div class="head">
+    <h2>More Fremont ancestry, more empty pots. More drought, too.</h2>
+    <p>
+      Pick a kind of tree. Each tray holds 100 pots, filled in with the survival the paper's model predicts for
+      October. Under the trays is what actually happened on the bench to the closest matching cross type.
+    </p>
+  </div>
+  <div class="controls">
+    <div class="row" role="group" aria-label="Ancestry">
+      <button class="chip on" data-odds="0">0% Fremont</button>
+      <button class="chip" data-odds="50">50% Fremont</button>
+      <button class="chip" data-odds="100">100% Fremont</button>
+    </div>
+  </div>
+  <div class="trays">
+    <figure class="tray">
+      <figcaption><span class="key ww"></span>Watered every other day</figcaption>
+      <svg id="trayWW" viewBox="0 0 300 300" role="img"></svg>
+      <p class="big" id="numWW"></p>
+    </figure>
+    <figure class="tray">
+      <figcaption><span class="key dr"></span>Watered every fourth day</figcaption>
+      <svg id="trayDR" viewBox="0 0 300 300" role="img"></svg>
+      <p class="big" id="numDR"></p>
+    </figure>
+  </div>
+  <p class="real" id="oddsReal"></p>
+  <p class="fine">
+    Model numbers: survival GLMM, averaged over population, inoculum, soil and starting stem diameter, from
+    <a href="https://github.com/beabock/bock-cottonwood-drought-ancestry-2027/blob/main/results/09_allocation_survival_followup/table_predicted_survival.csv">table_predicted_survival.csv</a>.
+    The model was only asked about these three points.
+  </p>
+</section>
+
+<section id="roots" class="band dark">
+  <div class="head">
+    <h2>Under the scope</h2>
+    <p>
+      For scoring, the roots of each survivor were spread in a gridded dish and looked at under a dissecting
+      microscope. About 100 root tips per plant, wherever a root crossed the grid, were called either bare or wrapped
+      in an ectomycorrhizal fungus (EMF), and the EMF tips were sorted into types like dark finger and brown bunch. Drag across the dish to
+      magnify it. Pick another plant from the chart.
+    </p>
+  </div>
+  <div class="roots-grid">
+    <div class="scope-col">
+      <svg id="scope" viewBox="0 0 400 400" role="img" aria-label="Root tips in a petri dish"></svg>
+      <div class="scope-read" id="scopeRead"></div>
+      <button class="chip go" id="pull">Pull another root</button>
+    </div>
+    <div class="side-col">
+      <div class="tipbars" id="tipBars"></div>
+      <svg id="scatter" viewBox="0 0 460 320" role="img" aria-label="EMF colonization against Fremont ancestry, one mark per plant"></svg>
+      <p class="fine">
+        One mark per plant: <span class="key ww"></span>well-watered, <span class="key dr"></span>drought.
+        The tip drawings illustrate the type names; they are not photographs. The number of each type is from
+        that plant's scoring sheet, scaled to 100.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="notes" class="band">
+  <div class="head">
+    <h2>What the paper found</h2>
+    <p>Every number here is copied from the analysis output in the repository, and links to its file.</p>
+  </div>
+  <div class="notes" id="notesList"></div>
+</section>
+
+<footer class="band foot"><div>
+  <p>
+    Bock, B. M., E. A. Schaefer, M. Scull, H. F. Cooper, A. Keith, G. J. Allan, K. R. Hultine, C. E. Doughty,
+    T. G. Whitham, and C. A. Gehring. Hybrid ancestry predicts survival, growth allocation, and ectomycorrhizal
+    colonization of cottonwood cuttings under drought and well-watered conditions. <i>American Journal of Botany</i> (in review).
+  </p>
+  <p>
+    Data and code: <a href="https://github.com/beabock/bock-cottonwood-drought-ancestry-2027">github.com/beabock/bock-cottonwood-drought-ancestry-2027</a>,
+    archived at <a href="https://doi.org/10.5281/zenodo.24697070">doi.org/10.5281/zenodo.24697070</a>.
+    Data CC BY 4.0. The plants on this page are the 563 cuttings in the survival model, from
+    <code>data/edited_data/mega_ds.csv</code>.
+  </p>
+</div></footer>
+
+<script src="plants.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
